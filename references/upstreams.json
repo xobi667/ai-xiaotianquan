@@ -1,0 +1,128 @@
+{
+  "playwright": {
+    "repo": "microsoft/playwright-python",
+    "revision": "732639b35a0b1ba51134a851c39897e945466a94",
+    "license": "Apache-2.0",
+    "mode": "browser-runtime",
+    "entry": "README.md",
+    "role": "在公开搜索页读取作品、作者、评论与可见字幕",
+    "needs": "Python 环境与本机 Chromium、Chrome 或 Edge，可选连接已授权的本机浏览器",
+    "package": "playwright",
+    "version": "1.57.0"
+  },
+  "mediacrawler-export": {
+    "repo": "NanmiCoder/MediaCrawler",
+    "revision": "6b1f1693af27026be53044c6f091859c158e7c7b",
+    "license": "Non-Commercial Learning License 1.1",
+    "mode": "method",
+    "entry": "database/models.py",
+    "role": "兼容已有的作品和评论 JSON/JSONL 导出，按作品 ID 关联项目线索",
+    "needs": "读取已有导出只用 Python 标准库"
+  },
+  "tool-scout": {
+    "repo": "LpcPaul/tool-scout-skill",
+    "revision": "fa149b7fd48a771e8b4b4697364fcd36ecd62f32",
+    "license": "MIT",
+    "mode": "source",
+    "entry": ".claude/skills/tool-scout/SKILL.md",
+    "role": "搜索仓库、包、MCP 和编辑器扩展",
+    "needs": "Python 3.10+，默认选择免密钥渠道"
+  },
+  "union-search": {
+    "repo": "runningZ1/union-search-skill",
+    "revision": "62360af36fbf7874fc4a7e9f756eb16b73a4696c",
+    "license": "MIT",
+    "mode": "requirements",
+    "search_dependencies": ["requests", "python-dotenv", "lxml", "curl_cffi>=0.16.0,<0.17", "chompjs>=1.2"],
+    "entry": "SKILL.md",
+    "role": "联合网页检索和逐渠道状态",
+    "needs": "Python 3.10+，独立虚拟环境，默认 general 公共分组"
+  },
+  "skills": {
+    "repo": "vercel-labs/skills",
+    "revision": "281623211e5a315d8c60dc08bf5cd911c1d8fd46",
+    "license": "MIT",
+    "mode": "npm",
+    "entry": "skills/find-skills/SKILL.md",
+    "role": "按任务找 Skill 和确定具体技能入口",
+    "needs": "基础目录搜索无需 Node，增强 CLI 需要 Node",
+    "package": "skills",
+    "version": "1.9.1",
+    "bin": "skills"
+  },
+  "agent-reach": {
+    "repo": "Panniantong/Agent-Reach",
+    "revision": "8d9ecc1f5521fe7d223cde782aaa4005695e2671",
+    "license": "MIT",
+    "mode": "python-package",
+    "entry": "README.md",
+    "role": "GitHub、B 站、V2EX 等平台的搜索和原文读取",
+    "needs": "Python 3.10+，平台功能依本地已启用渠道而定"
+  },
+  "opencli": {
+    "repo": "jackwener/OpenCLI",
+    "revision": "9bc5f5ca132ec4d4e48d7ee517d4303bf159e8e8",
+    "license": "Apache-2.0",
+    "mode": "npm",
+    "entry": "README.md",
+    "role": "浏览器里的 X、知乎等站内搜索",
+    "needs": "Node 20.18.1+，浏览器 Bridge 和对应平台登录",
+    "package": "@jackwener/opencli",
+    "version": "2.0.3",
+    "bin": "opencli"
+  },
+  "web-access": {
+    "repo": "eze-is/web-access",
+    "revision": "d173a75978ceb2c63fa0b27f7408cd2bf7fe4310",
+    "license": "MIT（README 声明）",
+    "mode": "source",
+    "entry": "SKILL.md",
+    "role": "按原页读取动态网页和公开讨论",
+    "needs": "浏览器模式需要 Node 22+ 和已授权的 Chromium 会话"
+  },
+  "last30days": {
+    "repo": "mvanhorn/last30days-skill",
+    "revision": "2107c767942af0e3b15c387f6ef3509179c5e91d",
+    "license": "MIT",
+    "mode": "source",
+    "entry": "skills/last30days/SKILL.md",
+    "role": "核对海外近期反馈",
+    "needs": "Python 3.12+，基础增强仅启用免费来源"
+  },
+  "last30days-cn": {
+    "repo": "Jesseovo/last30days-skill-cn",
+    "revision": "f560345767af3ff89733d2c2b15714eac6a8f436",
+    "license": "MIT",
+    "mode": "source",
+    "entry": "skills/last30days/SKILL.md",
+    "role": "核对中文平台近期反馈",
+    "needs": "Python 3.10+，认证渠道按本地登录能力启用"
+  },
+  "cross-platform-top50": {
+    "repo": "siuserxiaowei/cross-platform-top50",
+    "revision": "e14896cc24c1f731059ad3c7543a653a0ff6f9d9",
+    "license": "MIT",
+    "mode": "method",
+    "entry": "SKILL.md",
+    "role": "覆盖记录、原文验证、合并镜像和转载",
+    "needs": "方法已写入本 Skill"
+  },
+  "search-first": {
+    "repo": "affaan-m/ECC",
+    "revision": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+    "license": "MIT",
+    "mode": "method",
+    "entry": "skills/search-first/SKILL.md",
+    "role": "动工前检查当前工程已有能力，选择直接采用、扩展或自建",
+    "needs": "采用 ECC 的 search-first 子技能"
+  },
+  "reuse-atlas": {
+    "repo": "goravgumber/reuse-atlas",
+    "revision": "efb336f541163fce467de140f652ab7e5350fb0f",
+    "license": "MIT",
+    "mode": "method",
+    "entry": "skills/reuse-atlas/SKILL.md",
+    "role": "将需求映射到可复用组件、接口和剩余工作",
+    "needs": "方法已写入本 Skill"
+  }
+}
