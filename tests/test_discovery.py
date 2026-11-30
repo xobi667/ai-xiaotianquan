@@ -7,7 +7,7 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from advisories import audit
-from creators import add_captions, combine, import_export, observe, post, share_url
+from creators import add_captions, combine, import_export, keyword_search, observe, post, share_url
 from engines import REGISTRY, engine_jobs, parse_output, private_env
 from reporting import number, report
 from sources import canonical, item, merge_rows, scan_platform
@@ -119,6 +119,15 @@ class RiskAndRankingTests(unittest.TestCase):
 
 
 class CreatorTests(unittest.TestCase):
+    def test_keyword_search_handles_index_error_and_empty_native_results(self):
+        with patch("sources.request", return_value=b"<!doctype html><html>"):
+            hits, route, detail = keyword_search("douyin", "剪辑", 1)
+        self.assertEqual((hits, route), ([], "unavailable"))
+        self.assertIn("RSS", detail)
+        origin = {"url": "https://www.bilibili.com/video/BV12345", "title": "剪辑"}
+        with patch("creators.bili_api", return_value={"result": []}), patch("creators.public_index", return_value=[origin]):
+            self.assertEqual(keyword_search("bilibili", "剪辑", 1), ([origin], "public_index", "no_match"))
+
     def test_preserve_unresolved_creator_hint_and_external_link(self):
         url = "https://www.douyin.com/video/12345"
         old = post("douyin", url, "12345", "旧记录")

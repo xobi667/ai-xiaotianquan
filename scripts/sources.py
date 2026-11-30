@@ -171,7 +171,10 @@ def public_index(platform, query, limit):
     domain = DOMAINS[platform]
     xml = request("https://www.bing.com/search", {"q": f"site:{domain} {query}", "format": "rss"},
                   accept="application/rss+xml, application/xml, text/xml", timeout=9)
-    channel = ElementTree.fromstring(xml).find("channel")
+    try:
+        channel = ElementTree.fromstring(xml).find("channel")
+    except ElementTree.ParseError as exc:
+        raise ValueError("index did not return readable RSS") from exc
     if channel is None:
         raise ValueError("index did not return an RSS channel")
     rows = []

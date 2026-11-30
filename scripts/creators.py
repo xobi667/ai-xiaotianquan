@@ -197,8 +197,11 @@ def keyword_search(platform, query, limit):
     if platform == "bilibili":
         try:
             data = bili_api("x/web-interface/search/type", {"search_type": "video", "keyword": query, "page": 1})
-            return [{"url": "https://www.bilibili.com/video/" + r["bvid"],
-                     "title": unescape(re.sub(r"<[^>]+>", "", r["title"]))} for r in data.get("result", [])[:limit]], "native", ""
+            rows = [{"url": "https://www.bilibili.com/video/" + r["bvid"],
+                     "title": unescape(re.sub(r"<[^>]+>", "", r["title"]))} for r in data.get("result", [])[:limit]]
+            if rows:
+                return rows, "native", ""
+            native_error = "no_match"
         except (OSError, ValueError, KeyError, TypeError) as exc:
             native_error = failure(exc)
     try:
@@ -330,7 +333,8 @@ def collect(query, platforms, urls, limit, use_browser, cdp, captions=None):
             for platform, (rows, route, reason) in zip(platforms, pool.map(lambda p: keyword_search(p, query, limit), platforms)):
                 attempts.append({"platform": platform, "route": route, "query": query,
                                  "status": "found" if rows else ("unavailable" if route == "unavailable" else "no_match"),
-                                 "count": len(rows), "native_issue": reason, "checked_at": now()})
+                                 "count": len(rows), "native_issue": reason, "checked_at": now(),
+                                 **({"reason": reason} if reason else {})})
                 for row in rows[:limit]:
                     targets.setdefault(row["url"], row["title"])
         if opencli:
